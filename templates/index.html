@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jam 24 Mahasiswa — Prediksi Tingkat Stres</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <h1>Jam 24 Mahasiswa</h1>
+  <p>Atur pembagian 24 jam harimu, lalu lihat perkiraan tingkat stresnya: Rendah, Sedang, atau Tinggi.</p>
+</header>
+
+<main class="grid">
+  <section class="card" aria-labelledby="h-atur">
+    <h2 id="h-atur">1. Atur harimu</h2>
+    <div class="ring-wrap">
+      <svg id="ring" viewBox="0 0 200 200" role="img" aria-label="Pembagian 24 jam sehari">
+        <circle cx="100" cy="100" r="80" class="ring-bg"/>
+        <g id="ring-seg" transform="rotate(-90 100 100)"></g>
+        <text x="100" y="98" text-anchor="middle" class="ring-big">24</text>
+        <text x="100" y="118" text-anchor="middle" class="ring-small">jam</text>
+      </svg>
+      <ul id="legend" class="legend"></ul>
+    </div>
+
+    <div class="sliders">
+      <label class="s" style="--c:var(--c-belajar)"><span>Belajar <b><em id="v-belajar"></em> jam</b></span>
+        <input type="range" id="belajar" min="5" max="10" step="0.1" value="7.5"></label>
+      <label class="s" style="--c:var(--c-tidur)"><span>Tidur <b><em id="v-tidur"></em> jam</b></span>
+        <input type="range" id="tidur" min="5" max="10" step="0.1" value="7.5"></label>
+      <label class="s" style="--c:var(--c-ekskul)"><span>Ekstrakurikuler <b><em id="v-ekskul"></em> jam</b></span>
+        <input type="range" id="ekskul" min="0" max="4" step="0.1" value="2"></label>
+      <label class="s" style="--c:var(--c-sosial)"><span>Sosial <b><em id="v-sosial"></em> jam</b></span>
+        <input type="range" id="sosial" min="0" max="6" step="0.1" value="2.7"></label>
+      <div class="s auto" style="--c:var(--c-fisik)"><span>Aktivitas fisik (sisa waktu) <b><em id="v-fisik"></em> jam</b></span></div>
+      <label class="s" style="--c:var(--c-ipk)"><span>IPK <b><em id="v-ipk"></em></b></span>
+        <input type="range" id="ipk" min="2" max="4" step="0.01" value="3.1"></label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-hasil" aria-live="polite">
+    <h2 id="h-hasil">2. Hasil prediksi</h2>
+    <div id="error" class="msg err" hidden></div>
+    <div id="warn" class="msg warn" hidden></div>
+    <div id="hasil" hidden>
+      <div class="badge-row"><span id="badge" class="badge"></span><span id="yakin" class="muted"></span></div>
+      <p id="saran" class="saran"></p>
+      <h3>Probabilitas tiap kelas</h3>
+      <div id="proba"></div>
+    </div>
+    <div id="kosong" class="muted">Geser slider untuk melihat prediksi.</div>
+  </section>
+</main>
+
+<p class="foot">Demo edukasi berbasis machine learning. Hasil prediksi bukan diagnosis kesehatan mental.</p>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

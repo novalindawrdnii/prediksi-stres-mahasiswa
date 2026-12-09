@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+model_stres.joblib
+metrik.json
+hasil_uji_flask.json
