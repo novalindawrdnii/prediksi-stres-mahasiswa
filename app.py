@@ -22,12 +22,6 @@ MASUKAN = {"belajar": "Study_Hours_Per_Day", "ekskul": "Extracurricular_Hours_Pe
            "tidur": "Sleep_Hours_Per_Day", "sosial": "Social_Hours_Per_Day", "ipk": "GPA"}
 BATAS = {"belajar": (5, 10), "ekskul": (0, 4), "tidur": (5, 10), "sosial": (0, 6), "ipk": (2.0, 4.0)}
 LABEL_ID = {"Low": "Rendah", "Moderate": "Sedang", "High": "Tinggi"}
-SARAN = {
-    "Low": "Pola harian tergolong seimbang. Pertahankan kebiasaan tidur dan aktivitas yang sudah baik.",
-    "Moderate": "Ada tanda tekanan yang perlu diperhatikan. Atur ulang waktu belajar dan pastikan tidur cukup.",
-    "High": "Pola harian menunjukkan beban yang tinggi. Pertimbangkan mengurangi jam belajar, menambah tidur, "
-            "dan berbicara dengan teman atau konselor kampus.",
-}
 
 
 class InputError(ValueError):
@@ -102,7 +96,6 @@ def api_predict():
     except InputError as e:
         return jsonify(error=str(e)), 400
     hasil = prediksi(n)
-    hasil["saran"] = SARAN[hasil["kelas"]]
     hasil["fisik"] = n["fisik"]
     hasil["skenario"] = skenario(n)
     peringatan = []

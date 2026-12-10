@@ -57,7 +57,6 @@ function tampilHasil(r) {
   $("kosong").hidden = true; $("hasil").hidden = false;
   const b = $("badge"); b.textContent = r.label; b.className = "badge " + r.kelas;
   $("yakin").textContent = `keyakinan ${(r.keyakinan * 100).toFixed(0)}%`;
-  $("saran").textContent = r.saran;
   $("proba").innerHTML = grafikProba(r.probabilitas);
   $("warn").hidden = r.peringatan.length === 0; $("warn").textContent = r.peringatan.join(" ");
 }
